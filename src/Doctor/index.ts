@@ -51,10 +51,8 @@ doctorRoutes.post(
   }
 )
 
-doctorRoutes.put(
-  '/:id',
-  zValidator('json', updateDoctorSchema),
-  async (c) => {
+doctorRoutes.put('/:id', async (c) => {
+  try {
     const { id } = c.req.param()
     const body = await c.req.json()
 
@@ -66,15 +64,26 @@ doctorRoutes.put(
         Email = COALESCE(@Email, Email),
         HireDate = COALESCE(@HireDate, HireDate)
       WHERE DoctorID = @id
-    `).run({ ...body, id })
+    `).run({
+      Name: body.Name ?? null,
+      Specialty: body.Specialty ?? null,
+      Phone: body.Phone ?? null,
+      Email: body.Email ?? null,
+      HireDate: body.HireDate ?? null,
+      id
+    })
 
     if (result.changes === 0) {
       return c.json({ message: 'Doctor not found' }, 404)
     }
 
     return c.json({ message: 'Doctor updated' })
+  } catch (err) {
+    console.error(err)
+    return c.json({ message: 'Internal Server Error' }, 500)
   }
-)
+})
+
 
 doctorRoutes.delete('/:id', (c) => {
   const { id } = c.req.param()

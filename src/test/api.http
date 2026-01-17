@@ -24,14 +24,14 @@ Content-Type: application/json
 
 
 ### 4. UPDATE DOCTOR (Partial Update)
-PUT http://localhost:3000/api/doctors/5
+PUT http://localhost:3000/api/doctors/1
 Content-Type: application/json
 
 {
   "Phone": "0899999999",
-  "Email": "somchai.new@gmail.com"
+  "Email": "67026371.new@gmail.com"
 }
 
 
 ### 5. DELETE DOCTOR
-DELETE http://localhost:3000/api/doctors/1
+DELETE http://localhost:3000/api/doctors/2
