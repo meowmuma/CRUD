@@ -1,0 +1,37 @@
+### =========================
+### Doctor API Test
+### =========================
+
+### 1. GET ALL DOCTORS
+GET http://localhost:3000/api/doctors
+
+
+### 2. GET DOCTOR BY ID
+GET http://localhost:3000/api/doctors/1
+
+
+### 3. CREATE DOCTOR
+POST http://localhost:3000/api/doctors
+Content-Type: application/json
+
+{
+  "Name": "Dr. Thitirat Junta",
+  "Specialty": "Internal Medicine",
+  "Phone": "067026371",
+  "Email": "67026371@up.ac.th",
+  "HireDate": "2026-01-17"
+}
+
+
+### 4. UPDATE DOCTOR (Partial Update)
+PUT http://localhost:3000/api/doctors/5
+Content-Type: application/json
+
+{
+  "Phone": "0899999999",
+  "Email": "somchai.new@gmail.com"
+}
+
+
+### 5. DELETE DOCTOR
+DELETE http://localhost:3000/api/doctors/1
